@@ -1,0 +1,37 @@
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+.reveal-up.is-visible { opacity: 1; transform: translateY(0); }
+
+.hero .reveal-up:nth-child(1) { transition-delay: .1s; }
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.55; }
+}
+.hero-glow { animation: pulse-glow 6s ease-in-out infinite; }
+.hero-glow--magenta { animation-delay: 1.5s; }
+.hero-glow--amber { animation-delay: 3s; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.badge-dot { animation: blink 2s ease-in-out infinite; }
+.status-dot { animation: blink 2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-up, .hero-glow, .badge-dot, .status-dot, .skill-fill {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
